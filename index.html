@@ -6,44 +6,51 @@
 <title>Quiz App — General Knowledge Quiz</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Segoe UI',system-ui,sans-serif; background:#1e1b4b; color:#eef2ff; min-height:100vh; padding:28px 16px 60px; }
+  body { font-family:system-ui,'Segoe UI',sans-serif; background:#f7f4ec; color:#23281f; min-height:100vh; padding:32px 16px 64px; }
   .wrap { max-width:620px; margin:0 auto; }
-  h1 { text-align:center; font-size:29px; }
-  h1 span { color:#fbbf24; }
-  .sub { text-align:center; color:#a5b4fc; margin:8px 0 24px; font-size:15px; }
-  .card { background:#312e81; border:1px solid #4338ca; border-radius:16px; padding:24px; }
-  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:14px; color:#c7d2fe; }
-  .timer { font-weight:800; color:#fbbf24; font-size:16px; }
-  .timer.low { color:#f87171; }
-  .track { background:#1e1b4b; height:10px; border-radius:99px; overflow:hidden; margin-bottom:20px; }
-  .fill { height:100%; background:#fbbf24; border-radius:99px; transition:width .3s; }
-  .q { font-size:20px; font-weight:700; margin-bottom:18px; line-height:1.45; }
-  .opt { display:block; width:100%; text-align:left; background:#1e1b4b; border:1px solid #4338ca; color:#eef2ff; padding:13px 16px; border-radius:10px; margin-bottom:10px; font-size:15.5px; cursor:pointer; transition:border-color .12s, background .12s; }
-  .opt:hover { border-color:#fbbf24; }
-  .opt.correct { background:#065f46; border-color:#34d399; }
-  .opt.wrong { background:#7f1d1d; border-color:#f87171; }
-  .opt:disabled { cursor:default; opacity:.92; }
+  h1 { text-align:center; font-size:28px; font-weight:600; letter-spacing:-.01em; }
+  .sub { text-align:center; color:#5f6a5c; margin:8px 0 24px; font-size:15px; }
+  .card { background:#fffdf7; border:1px solid rgba(35,40,31,.14); border-radius:16px; padding:24px; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; font-size:14px; color:#5f6a5c; }
+  .top .qnum { font-variant-numeric:tabular-nums; }
+  .timer { font-weight:600; color:#23281f; font-size:16px; font-variant-numeric:tabular-nums; }
+  .timer.low { color:#b91c1c; }
+  .track { background:rgba(35,40,31,.10); height:8px; border-radius:99px; overflow:hidden; margin-bottom:20px; }
+  .fill { height:100%; background:#1f4d3a; border-radius:99px; transition:width .3s ease; }
+  .q { font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:600; margin-bottom:16px; line-height:1.45; }
+  .opt { display:block; width:100%; text-align:left; background:#fffdf7; border:1px solid rgba(35,40,31,.20); color:#23281f; padding:12px 16px; border-radius:10px; margin-bottom:8px; font-size:15px; cursor:pointer; transition:border-color .15s ease, background-color .15s ease; font-family:inherit; }
+  .opt:hover { border-color:#1f4d3a; }
+  .opt.correct { background:#dcfce7; border-color:#15803d; color:#14532d; }
+  .opt.wrong { background:#fee2e2; border-color:#b91c1c; color:#7f1d1d; }
+  .opt:disabled { cursor:default; }
   .center { text-align:center; }
-  .score-big { font-size:54px; font-weight:800; color:#fbbf24; }
-  button.main { padding:13px 28px; background:#fbbf24; color:#451a03; border:none; border-radius:10px; font-weight:800; font-size:16px; cursor:pointer; margin-top:16px; }
+  .big-num { font-size:56px; font-weight:600; color:#1f4d3a; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .start-num { font-size:44px; font-weight:600; color:#1f4d3a; font-variant-numeric:tabular-nums; line-height:1; }
+  .start-cap { color:#5f6a5c; font-size:14px; margin-top:4px; }
+  .start-desc { margin-top:16px; color:#3f4a3c; line-height:1.6; }
+  button.main { padding:12px 28px; background:#23281f; color:#f7f4ec; border:none; border-radius:10px; font-weight:600; font-size:16px; cursor:pointer; margin-top:20px; transition:background-color .15s ease; font-family:inherit; }
+  button.main:hover { background:#1f4d3a; }
+  button.main:focus-visible { outline:2px solid #1f4d3a; outline-offset:2px; }
+  .verdict { color:#5f6a5c; margin-top:8px; line-height:1.6; }
   .hidden { display:none; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🧠 Quiz <span>App</span></h1>
-  <p class="sub">10 general knowledge questions · 15 seconds each · Good luck!</p>
+  <h1>General Knowledge Quiz</h1>
+  <p class="sub">10 questions · 15 seconds each</p>
 
   <div class="card" id="startCard">
     <div class="center">
-      <div style="font-size:52px">🏆</div>
-      <p style="margin-top:10px;color:#c7d2fe">Questions about Bangladesh, science, geography and the world. Answer before the timer runs out!</p>
+      <div class="start-num">10</div>
+      <div class="start-cap">questions · 15 seconds each</div>
+      <p class="start-desc">Bangladesh, science, geography and the world. Answer before the timer runs out.</p>
       <button class="main" onclick="startQuiz()">Start Quiz</button>
     </div>
   </div>
 
   <div class="card hidden" id="quizCard">
-    <div class="top"><span id="progress">Question 1 of 10</span><span class="timer" id="timer">15s</span></div>
+    <div class="top"><span class="qnum" id="progress">Question 1 of 10</span><span class="timer" id="timer">15s</span></div>
     <div class="track"><div class="fill" id="fill" style="width:0%"></div></div>
     <div class="q" id="question"></div>
     <div id="options"></div>
@@ -51,9 +58,9 @@
 
   <div class="card hidden" id="endCard">
     <div class="center">
-      <div>Your Score</div>
-      <div class="score-big" id="score"></div>
-      <p id="verdict" style="color:#c7d2fe"></p>
+      <div>Your score</div>
+      <div class="big-num" id="score"></div>
+      <p class="verdict" id="verdict"></p>
       <button class="main" onclick="startQuiz()">Play Again</button>
     </div>
   </div>
@@ -62,7 +69,7 @@
 <script>
   const QUESTIONS = [
     { q: 'What is the capital of Bangladesh?', options: ['Chattogram', 'Dhaka', 'Khulna', 'Rajshahi'], answer: 1 },
-    { q: 'Which is the longest river in Bangladesh?', options: ['Jamuna', 'Meghna', 'Padma', 'Brahmaputra'], answer: 2 },
+    { q: 'Which is the longest natural sea beach in the world?', options: ["Cox's Bazar", 'Patenga', 'Kuakata', "Saint Martin's"], answer: 0 },
     { q: 'What does "CPU" stand for?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Utility', 'Core Processing Utility'], answer: 0 },
     { q: 'Which planet is known as the Red Planet?', options: ['Venus', 'Jupiter', 'Mars', 'Saturn'], answer: 2 },
     { q: 'In which year did Bangladesh gain independence?', options: ['1947', '1952', '1971', '1975'], answer: 2 },
@@ -138,10 +145,10 @@
     document.getElementById('endCard').classList.remove('hidden');
     document.getElementById('score').textContent = score + ' / ' + QUESTIONS.length;
     const v = document.getElementById('verdict');
-    if (score === 10) v.textContent = 'Perfect score! You are a genius 🏆';
-    else if (score >= 7) v.textContent = 'Great job! Very impressive 👏';
-    else if (score >= 4) v.textContent = 'Good try — keep learning! 📚';
-    else v.textContent = 'Don\'t give up — play again and beat your score! 💪';
+    if (score === 10) v.textContent = 'Perfect score — every answer right.';
+    else if (score >= 7) v.textContent = 'Strong score — well played.';
+    else if (score >= 4) v.textContent = 'Good try — keep learning.';
+    else v.textContent = 'A slow start — play again and beat it.';
   }
 </script>
 </body>
